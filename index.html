@@ -131,11 +131,11 @@
 
         <nav aria-label="ניווט ראשי" class="hidden lg:flex items-center gap-1 text-sm font-medium">
           <a id="desktop-nav-overview" data-nav-target="overview" href="#overview" onclick="focusSection('overview', event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">מידע כללי</a>
-          <a id="desktop-nav-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">זיכוי ובונוס</a>
           <a id="desktop-nav-1" data-nav-target="1" href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 1 (23.12)</a>
           <a id="desktop-nav-2" data-nav-target="2" href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">הרצאה 2 (13.1)</a>
           <a id="desktop-nav-3" data-nav-target="3" href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 3 (3.2)</a>
           <a id="desktop-nav-4" data-nav-target="4" href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 4 (31.3)</a>
+          <a id="desktop-nav-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">בונוס נוכחות</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
@@ -152,11 +152,11 @@
       <!-- פס קפיצה מהיר למסכים קטנים ובינוניים -->
       <div id="mobile-lecture-strip" class="flex lg:hidden items-center gap-2 pb-2.5 overflow-x-auto text-xs font-semibold">
         <a id="mobile-chip-overview" data-nav-target="overview" href="#overview" onclick="focusSection('overview', event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition">מידע כללי</a>
-        <a id="mobile-chip-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition">זיכוי ובונוס</a>
         <a id="mobile-chip-1" data-nav-target="1" href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">1 • 23.12.26</a>
         <a id="mobile-chip-2" data-nav-target="2" href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap transition">2 • 13.1.27</a>
         <a id="mobile-chip-3" data-nav-target="3" href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">3 • 3.2.27</a>
         <a id="mobile-chip-4" data-nav-target="4" href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">4 • 31.3.27</a>
+        <a id="mobile-chip-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition">בונוס נוכחות</a>
       </div>
     </div>
   </header>
@@ -322,49 +322,6 @@
           <h3 class="text-lg font-bold text-white">מיקום האירוע</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
             ההרצאות יתקיימו ב<strong class="text-white">ספריית בית הספר</strong>. מומלץ להגיע כמה דקות לפני שעת הפתיחה.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- זיכוי ובונוס -->
-    <section id="credits" data-nav-section="credits" class="tech-card rounded-3xl p-5 sm:p-8 border-amber-400/30 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
-            הטבות והערכה במגמות עמ"ט
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">מה מקנה ההשתתפות בהרצאות?</h2>
-        </div>
-        <p class="text-sm text-slate-300 max-w-md">
-          הנוכחות בהרצאות מזכה בנקודות בונוס במקצועות המגמה הרלוונטיים (המדעיים והטכנולוגיים), בהתאם לשכבת הגיל.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="rounded-2xl bg-navy-950/75 border border-cyan-400/25 p-5 sm:p-6 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xl font-extrabold text-cyan-300">שכבת י'</h3>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-200 whitespace-nowrap">ציון מחצית</span>
-          </div>
-          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
-            כל תלמיד עמ"ט בכיתה י' מקבל תוספת של <strong class="text-amber-300">נקודה אחת</strong> לציון המגמה או המגמות הרלוונטיות (המדעי / טכנולוגי שלו) בציון המחצית.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
-            בכל מחצית מתקיימות 2 הרצאות (מחצית א': 23.12.26 ו-13.1.27; מחצית ב': 3.2.27 ו-31.3.27).
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-navy-950/75 border border-amber-400/25 p-5 sm:p-6 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xl font-extrabold text-amber-300">שכבות י"א – י"ב</h3>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 whitespace-nowrap">ציון שנתי</span>
-          </div>
-          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
-            כל תלמידי שכבות י"א וי"ב יקבלו <strong class="text-amber-300">עד נקודה על כל הרצאה</strong>, עד מקסימום של צבירת <strong class="text-amber-300">3 נקודות בונוס</strong> לציון השנתי שלהם במקצועות המגמה הרלוונטיים.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
-            לשכבות י"א ו-י"ב אין ציון מחצית, והבונוס מחושב לציון השנתי.
           </p>
         </div>
       </div>
@@ -632,6 +589,49 @@
       </article>
     </section>
 
+    <!-- בונוס נוכחות -->
+    <section id="credits" data-nav-section="credits" class="tech-card rounded-3xl p-5 sm:p-8 border-amber-400/30 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
+            בונוס נוכחות • מגמות עמ"ט
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">בונוס נוכחות – מה מקנה ההשתתפות בהרצאות?</h2>
+        </div>
+        <p class="text-sm text-slate-300 max-w-md">
+          הנוכחות בהרצאות מזכה בנקודות בונוס במקצועות המגמה הרלוונטיים (המדעיים והטכנולוגיים), בהתאם לשכבת הגיל.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-navy-950/75 border border-cyan-400/25 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-cyan-300">שכבת י'</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-200 whitespace-nowrap">ציון מחצית</span>
+          </div>
+          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
+            כל תלמיד עמ"ט בכיתה י' מקבל תוספת של <strong class="text-amber-300">נקודה אחת</strong> לציון המגמה או המגמות הרלוונטיות (המדעי / טכנולוגי שלו) בציון המחצית.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
+            בכל מחצית מתקיימות 2 הרצאות (מחצית א': 23.12.26 ו-13.1.27; מחצית ב': 3.2.27 ו-31.3.27).
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-navy-950/75 border border-amber-400/25 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-amber-300">שכבות י"א – י"ב</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 whitespace-nowrap">ציון שנתי</span>
+          </div>
+          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
+            כל תלמידי שכבות י"א וי"ב יקבלו <strong class="text-amber-300">עד נקודה על כל הרצאה</strong>, עד מקסימום של צבירת <strong class="text-amber-300">3 נקודות בונוס</strong> לציון השנתי שלהם במקצועות המגמה הרלוונטיים.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
+            לשכבות י"א ו-י"ב אין ציון מחצית, והבונוס מחושב לציון השנתי.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- פוטר -->
@@ -642,7 +642,8 @@
       </div>
       <div class="flex items-center gap-4 no-print">
         <a href="#overview" onclick="focusSection('overview', event)" class="hover:text-cyan-300 transition">מידע כללי</a>
-        <a href="#credits" onclick="focusSection('credits', event)" class="hover:text-cyan-300 transition">זיכוי ובונוס</a>
+        <a href="#lectures-grid" onclick="focusLecture(1, event)" class="hover:text-cyan-300 transition">ההרצאות</a>
+        <a href="#credits" onclick="focusSection('credits', event)" class="hover:text-cyan-300 transition">בונוס נוכחות</a>
         <a href="#top" onclick="focusSection('overview', event)" class="hover:text-amber-300 transition">חזרה לראש הדף ↑</a>
       </div>
     </div>
@@ -674,7 +675,7 @@
         </div>
 
         <div class="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-4 text-xs sm:text-sm text-amber-100 leading-relaxed">
-          <strong class="text-amber-300">זיכוי נוכחות:</strong> כיתה י' – נקודה אחת לציון המחצית במקצועות המגמה הרלוונטיים; שכבות י"א–י"ב – עד נקודה להרצאה ועד 3 נקודות בונוס לציון השנתי.
+          <strong class="text-amber-300">בונוס נוכחות:</strong> כיתה י' – נקודה אחת לציון המחצית במקצועות המגמה הרלוונטיים; שכבות י"א–י"ב – עד נקודה להרצאה ועד 3 נקודות בונוס לציון השנתי.
         </div>
       </div>
 
@@ -722,7 +723,7 @@
       }
     };
 
-    const VALID_TARGETS = ['overview', 'credits', '1', '2', '3', '4'];
+    const VALID_TARGETS = ['overview', '1', '2', '3', '4', 'credits'];
     let activeNavTarget = 'overview';
     let manualFocusUntil = 0;
 
