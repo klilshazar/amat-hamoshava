@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סדרת הרצאות מדע וטכנולוגיה – תכנית עמ"ט בתיכון המושבה (תשפ"ז)</title>
+  <!-- טעינת גופן Heebo ו-Inter לתמיכה מיטבית בעברית ובמונחים באנגלית -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- טעינת Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Inter', 'sans-serif'],
+            latin: ['Inter', 'Heebo', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              950: '#040914',
+              900: '#071124',
+              850: '#0b1933',
+              800: '#102242'
+            },
+            cyanTech: {
+              400: '#38bdf8',
+              500: '#0ea5e9'
+            },
+            goldTech: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* הגדרות בסיס, רקע טכנולוגי כהה וגלילה חלקה */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Heebo', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #040914;
+      color: #f1f5f9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* אפקט כרטיס זכוכית טכנולוגי */
+    .tech-card {
+      background: linear-gradient(160deg, rgba(13, 27, 54, 0.9) 0%, rgba(7, 17, 36, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .highlight-pulse {
+      animation: pulseBorder 1.8s ease-out;
+    }
+
+    @keyframes pulseBorder {
+      0% {
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75);
+        border-color: #facc15;
+      }
+      100% {
+        box-shadow: 0 0 0 18px rgba(250, 204, 21, 0);
+      }
+    }
+
+    /* התאמה להדפסה */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tech-card, .print-light {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- סרגל ניווט עליון -->
+  <header class="sticky top-0 z-40 no-print bg-navy-950/85 backdrop-blur-md border-b border-cyan-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- מיתוג תכנית עמ"ט במושבה -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group">
+          <div class="h-10 px-2.5 rounded-xl bg-gradient-to-br from-cyan-500/25 to-amber-400/20 border border-cyan-400/40 flex items-center justify-center text-amber-300 font-extrabold text-xs shadow-inner group-hover:border-amber-300 transition whitespace-nowrap">
+            עמ"ט במושבה
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm sm:text-base font-extrabold text-white tracking-tight">סדרת הרצאות מדע וטכנולוגיה</div>
+            <div class="text-xs text-cyan-300 font-medium">תכנית עמ"ט בתיכון המושבה • תשפ"ז</div>
+          </div>
+        </a>
+
+        <!-- קישורי ניווט למסכים רחבים -->
+        <nav aria-label="ניווט ראשי" class="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <a href="#overview" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">מידע כללי</a>
+          <a href="#credits" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">זיכוי ובונוס</a>
+          <a href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 1 (23.12)</a>
+          <a href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">הרצאה 2 (13.1)</a>
+          <a href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 3 (3.2)</a>
+          <a href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 4 (31.3)</a>
+        </nav>
+
+        <!-- כפתורי פעולה מהירים -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 transition cursor-pointer">
+            <span>הדפסה / PDF</span>
+          </button>
+          <a href="#lectures-grid" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-amber-400 to-yellow-300 text-navy-950 hover:brightness-105 shadow-md transition">
+            <span>לכל ההרצאות</span>
+            <span aria-hidden="true">←</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- פס קפיצה מהיר ל-4 ההרצאות במסכים בינוניים וקטנים -->
+      <div class="flex lg:hidden items-center gap-2 pb-2.5 overflow-x-auto text-xs font-semibold">
+        <a href="#overview" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap">מידע כללי</a>
+        <a href="#credits" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap">זיכוי ובונוס</a>
+        <a href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap">1 • 23.12.26</a>
+        <a href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap">2 • 13.1.27</a>
+        <a href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap">3 • 3.2.27</a>
+        <a href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap">4 • 31.3.27</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- תוכן ראשי -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+    <!-- באנר פתיחה ראשי (Hero) -->
+    <section class="tech-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <!-- עיטור רקע מופשט באמצעות SVG -->
+      <svg class="pointer-events-none absolute -left-16 -top-16 w-72 h-72 text-cyan-400/10" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+        <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="1.5" />
+        <line x1="15" y1="100" x2="185" y2="100" stroke="currentColor" stroke-width="1" />
+        <line x1="100" y1="15" x2="100" y2="185" stroke="currentColor" stroke-width="1" />
+      </svg>
+
+      <div class="relative z-10 space-y-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-3xl space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                תכנית עמ"ט בתיכון המושבה • תשפ"ז
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">
+                4 מפגשי מדע וטכנולוגיה • ספריית בית הספר
+              </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              סדרת הרצאות מדע וטכנולוגיה
+              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-200 to-cyan-300 mt-1">
+                בהשתתפות מרצים אורחים
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+              מתכבדים להזמינכם לסדרת ההרצאות השנתית של תכנית עמ"ט בתיכון המושבה – מסע מרתק ומעורר השראה אל חזית המדע, ההנדסה והטכנולוגיה. תלמידי ותלמידות התכנית והוריהם מוזמנים באהבה לפגוש מקרוב מובילים מעוררי השראה מהתעשייה ומהאקדמיה, ליהנות ממפגשים מעשירים ואיכותיים, ואף לצבור נקודות בונוס לציון המגמה.
+            </p>
+          </div>
+
+          <!-- כרטיס תמצית לוגיסטיקה -->
+          <aside class="lg:w-80 shrink-0 rounded-2xl bg-navy-950/75 border border-cyan-400/25 p-5 space-y-3.5">
+            <div class="text-xs font-bold text-amber-300 uppercase tracking-wide">תמצית פרטים למבקרים</div>
+            <div class="space-y-3 text-sm">
+              <div class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-bold mt-0.5">●</span>
+                <div>
+                  <div class="font-bold text-white">קהל מוזמן</div>
+                  <div class="text-slate-300">תלמידי תכנית עמ"ט והוריהם מוזמנים לכל הרצאה.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-bold mt-0.5">●</span>
+                <div>
+                  <div class="font-bold text-white">מיקום קבוע</div>
+                  <div class="text-slate-300">ספריית בית הספר</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-bold mt-0.5">●</span>
+                <div>
+                  <div class="font-bold text-white">תאריכים ושעות (ימי רביעי)</div>
+                  <div class="text-slate-300">23.12.26, 13.1.27 ו-3.2.27 ב-18:00; 31.3.27 ב-18:30.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-bold mt-0.5">●</span>
+                <div>
+                  <div class="font-bold text-white">משך</div>
+                  <div class="text-slate-300">שעה עד שעה ורבע.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- שורת כפתורי מעבר מהיר ברוחב מלא ובשורה אחת לכל כותרת -->
+        <div class="pt-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3">מעבר מהיר אל 4 ההרצאות בסדרה:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="focusLecture(1)" class="text-right px-4 py-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 transition cursor-pointer group min-w-0">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-300 whitespace-nowrap">הרצאה 1 • 23.12.26</span>
+                <span class="text-[11px] text-cyan-200/85 whitespace-nowrap">18:00 • לצפייה ←</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap overflow-x-auto mt-1 group-hover:text-cyan-200">
+                בינה מלאכותית – עבר, הווה ותרחישים לעתיד
+              </div>
+            </button>
+
+            <button type="button" onclick="focusLecture(2)" class="text-right px-4 py-3 rounded-2xl bg-navy-900/80 hover:bg-navy-800 border border-white/15 hover:border-cyan-400/40 transition cursor-pointer group min-w-0">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-300 whitespace-nowrap">הרצאה 2 • 13.1.27</span>
+                <span class="text-[11px] text-slate-400 whitespace-nowrap">18:00 • לכרטיסייה ←</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap overflow-x-auto mt-1 group-hover:text-cyan-200">
+                פרטים יתווספו בקרוב
+              </div>
+            </button>
+
+            <button type="button" onclick="focusLecture(3)" class="text-right px-4 py-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 transition cursor-pointer group min-w-0">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-300 whitespace-nowrap">הרצאה 3 • 3.2.27</span>
+                <span class="text-[11px] text-cyan-200/85 whitespace-nowrap">18:00 • לצפייה ←</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap overflow-x-auto mt-1 group-hover:text-cyan-200">
+                הצצה לתורת המשחקים
+              </div>
+            </button>
+
+            <button type="button" onclick="focusLecture(4)" class="text-right px-4 py-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 transition cursor-pointer group min-w-0">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-300 whitespace-nowrap">הרצאה 4 • 31.3.27</span>
+                <span class="text-[11px] text-cyan-200/85 whitespace-nowrap">18:30 • לצפייה ←</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap overflow-x-auto mt-1 group-hover:text-cyan-200">
+                על אינטליגנציה מלאכותית: האם מכונות מסוגלות לראות ולהבין?
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- סעיף מידע כללי ולוחות זמנים -->
+    <section id="overview" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">מידע כללי ותכנית הסדרה</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">מועדים, מיקום והזמנה להשתתפות</h2>
+        </div>
+        <p class="text-sm text-slate-300">כל המפגשים מתקיימים בימי רביעי בספריית בית הספר</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- מוזמנים -->
+        <div class="tech-card rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 font-extrabold">1</div>
+          <h3 class="text-lg font-bold text-white">מי מוזמן?</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            תלמידי ותלמידות תכנית עמ"ט והוריהם מוזמנים להגיע לכל אחת מהרצאות הסדרה.
+          </p>
+        </div>
+
+        <!-- ימים ותאריכים -->
+        <div class="tech-card rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-extrabold">2</div>
+          <h3 class="text-lg font-bold text-white">ימי רביעי – תאריכים</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            ארבעה מפגשים לאורך השנה:
+            <span class="block mt-1 font-bold text-amber-300">23.12.26 | 13.1.27 | 3.2.27 | 31.3.27</span>
+          </p>
+        </div>
+
+        <!-- שעות ומשך -->
+        <div class="tech-card rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 font-extrabold">3</div>
+          <h3 class="text-lg font-bold text-white">שעות ומשך ההרצאה</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            כל ההרצאות מתחילות ב-<strong class="text-white">18:00</strong>, פרט להרצאה של <strong class="text-amber-300">31.3.27</strong> שתתחיל ב-<strong class="text-amber-300">18:30</strong>. משך כל הרצאה: בין שעה לשעה ורבע.
+          </p>
+        </div>
+
+        <!-- מיקום -->
+        <div class="tech-card rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-extrabold">4</div>
+          <h3 class="text-lg font-bold text-white">מיקום האירוע</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            ההרצאות יתקיימו ב<strong class="text-white">ספריית בית הספר</strong>. מומלץ להגיע כמה דקות לפני שעת הפתיחה.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- סעיף הסבר על מה מקנה נוכחות בהרצאה -->
+    <section id="credits" class="tech-card rounded-3xl p-6 sm:p-8 border-amber-400/30 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
+            הטבות והערכה במגמות עמ"ט
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">מה מקנה ההשתתפות בהרצאות?</h2>
+        </div>
+        <p class="text-sm text-slate-300 max-w-md">
+          הנוכחות בהרצאות מזכה בנקודות בונוס במקצועות המגמה הרלוונטיים (המדעיים והטכנולוגיים), בהתאם לשכבת הגיל.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- שכבת י' -->
+        <div class="rounded-2xl bg-navy-950/75 border border-cyan-400/25 p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-cyan-300">שכבת י'</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-200">ציון מחצית</span>
+          </div>
+          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
+            כל תלמיד עמ"ט בכיתה י' מקבל תוספת של <strong class="text-amber-300">נקודה אחת</strong> לציון המגמה או המגמות הרלוונטיות (המדעי / טכנולוגי שלו) בציון המחצית.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
+            בכל מחצית מתקיימות 2 הרצאות (מחצית א': 23.12.26 ו-13.1.27; מחצית ב': 3.2.27 ו-31.3.27).
+          </p>
+        </div>
+
+        <!-- שכבות י"א-י"ב -->
+        <div class="rounded-2xl bg-navy-950/75 border border-amber-400/25 p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-amber-300">שכבות י"א – י"ב</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200">ציון שנתי</span>
+          </div>
+          <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
+            כל תלמידי שכבות י"א וי"ב יקבלו <strong class="text-amber-300">עד נקודה על כל הרצאה</strong>, עד מקסימום של צבירת <strong class="text-amber-300">3 נקודות בונוס</strong> לציון השנתי שלהם במקצועות המגמה הרלוונטיים.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">
+            לשכבות י"א ו-י"ב אין ציון מחצית, והבונוס מחושב לציון השנתי.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- סעיף 4 ההרצאות: דף הבית עם כרטיסיות וקישורים לכל הרצאה -->
+    <section id="lectures-grid" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">תכנית ההרצאות</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">4 ההרצאות של תכנית עמ"ט</h2>
+        </div>
+
+        <!-- מסננים מהירים להצגה ממוקדת -->
+        <div class="flex flex-wrap items-center gap-2 no-print" role="group" aria-label="סינון הרצאות">
+          <button type="button" onclick="filterLectures('all')" id="filter-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-navy-950 transition cursor-pointer">
+            כל ההרצאות (4)
+          </button>
+          <button type="button" onclick="filterLectures('published')" id="filter-published" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-850 text-slate-200 border border-white/15 hover:border-cyan-400/40 transition cursor-pointer">
+            פרטים מלאים (3)
+          </button>
+          <button type="button" onclick="filterLectures('upcoming')" id="filter-upcoming" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-850 text-slate-200 border border-white/15 hover:border-cyan-400/40 transition cursor-pointer">
+            יתווספו בקרוב (1)
+          </button>
+        </div>
+      </div>
+
+      <!-- הרצאה מס' 1: כרטיסייה מורחבת מלאה -->
+      <article id="lecture-1" data-status="published" class="tech-card rounded-3xl p-6 sm:p-8 border-cyan-400/45 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
+              הרצאה מס' 1
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              יום רביעי, 23.12.26
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-slate-200 border border-white/10">
+              שעה: 18:00 • ספריית בית הספר
+            </span>
+          </div>
+
+          <button type="button" onclick="openLectureModal(1)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
+            <span>תצוגת כרטיסייה מוגדלת</span>
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- עמודת טקסט: כותרת, על המרצה ועל ההרצאה -->
+          <div class="lg:col-span-8 space-y-5">
+            <div>
+              <div class="text-xs font-bold text-amber-300 mb-1">שם ההרצאה</div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+                "בינה מלאכותית - עבר, הווה ותרחישים לעתיד"
+              </h3>
+            </div>
+
+            <!-- על המרצה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-amber-300">על המרצה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                ערן יריב הוא <span class="font-latin text-cyan-200">Partner Engineering Manager</span> במיקרוסופט, עם 28 שנות ניסיון בחברה. בוגר הטכניון, כיהן בתפקידי הנהגה בארצות הברית ובמרכז הפיתוח של מיקרוסופט בישראל. ב-15 השנים האחרונות מתמקד בבינה מלאכותית ובעיבוד שפה טבעית, כולל <span class="font-latin">Bing</span> ו-<span class="font-latin">Cortana</span>. כיום הוא מוביל מרכזי ב-<span class="font-latin">Microsoft 365 Copilot</span>, ואחראי על <span class="font-latin">Teams Meeting Copilot</span>, <span class="font-latin">Intelligent Recap</span> ו-<span class="font-latin">BizChat</span>.
+              </p>
+            </div>
+
+            <!-- על ההרצאה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-cyan-300">על ההרצאה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                ההרצאה תסקור את התפתחות הבינה המלאכותית, מהמערכות מבוססות הכללים של העשורים הראשונים, דרך מהפכת הלמידה העמוקה, ועד המודלים הגדולים שמניעים היום עוזרים חכמים וסוכנים אוטונומיים. נבחן כיצד הטכנולוגיה כבר משנה את האופן שבו אנחנו עובדים, לומדים ומקבלים החלטות. לסיום, נציג כמה תרחישים אפשריים לעתיד, מהאופטימי ועד המאתגר, ונדון בהזדמנויות, בסיכונים ובשאלות האתיות והחברתיות שעומדות בפנינו.
+              </p>
+            </div>
+          </div>
+
+          <!-- עמודת מרצה חזותית -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center bg-navy-950/80 border border-cyan-400/30 rounded-2xl p-6 space-y-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              מרצה אורח • הרצאה מס' 1
+            </span>
+
+            <div class="relative w-44 h-44 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-sky-300 to-amber-300 shadow-xl shadow-cyan-500/20">
+              <div class="relative w-full h-full rounded-full bg-gradient-to-b from-navy-800 via-navy-900 to-navy-950 flex flex-col items-center justify-center overflow-hidden border-2 border-navy-950">
+                <div id="speakerPortraitFallback1" class="w-full h-full flex flex-col items-center justify-center pt-2 px-3 select-none">
+                  <svg class="w-24 h-24 text-cyan-200" viewBox="0 0 112 112" fill="none" role="img" aria-label="דיוקן מרצה – ערן יריב">
+                    <circle cx="56" cy="56" r="46" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <circle cx="56" cy="39" r="18" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5" />
+                    <path d="M22 96C22 76.1177 37.2223 60 56 60C74.7777 60 90 76.1177 90 96" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="82" cy="28" r="3.5" fill="#facc15" />
+                    <circle cx="30" cy="30" r="2.5" fill="#38bdf8" />
+                  </svg>
+                  <span class="text-xs font-extrabold tracking-wide text-amber-300 -mt-1 pb-2">ערן יריב</span>
+                </div>
+
+                <img
+                  id="speakerPortraitImg1"
+                  src="https://i.ibb.co/Ngk6VJwh/a53ec318-047e-4caa-beb7-f3d9f05075e4-1.jpg"
+                  alt="ערן יריב"
+                  class="w-full h-full object-cover"
+                  onload="handleSpeakerImgLoad(this, 'speakerPortraitFallback1')"
+                  onerror="handleSpeakerImgError(this, 'speakerPortraitFallback1')"
+                />
+              </div>
+            </div>
+
+            <div class="text-xl font-black text-white">ערן יריב</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- הרצאה מס' 2: כרטיסייה ממתינה לעדכון פרטים (בין הרצאה 1 להרצאה 3) -->
+      <article id="lecture-2" data-status="upcoming" class="tech-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              הרצאה מס' 2
+            </span>
+            <span class="text-xs font-bold text-amber-300">יום רביעי, 13.1.27 • שעה: 18:00 • ספריית בית הספר</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white">פרטים יתווספו בקרוב</h3>
+          <p class="text-sm text-slate-300">פרטי המרצה, רקעו ותקציר ההרצאה יעודכנו כאן מיד עם קבלת המענה.</p>
+        </div>
+
+        <button type="button" onclick="openLectureModal(2)" class="no-print shrink-0 py-2.5 px-5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-cyan-200 border border-cyan-400/25 transition cursor-pointer">
+          צפייה בכרטיסיית ההרצאה
+        </button>
+      </article>
+
+      <!-- הרצאה מס' 3: כרטיסייה מורחבת מלאה -->
+      <article id="lecture-3" data-status="published" class="tech-card rounded-3xl p-6 sm:p-8 border-cyan-400/45 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
+              הרצאה מס' 3
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              יום רביעי, 3.2.27
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-slate-200 border border-white/10">
+              שעה: 18:00 • ספריית בית הספר
+            </span>
+          </div>
+
+          <button type="button" onclick="openLectureModal(3)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
+            <span>תצוגת כרטיסייה מוגדלת</span>
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- עמודת טקסט: כותרת, על המרצה ועל ההרצאה -->
+          <div class="lg:col-span-8 space-y-5">
+            <div>
+              <div class="text-xs font-bold text-amber-300 mb-1">שם ההרצאה</div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+                הצצה לתורת המשחקים
+              </h3>
+            </div>
+
+            <!-- על המרצה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-amber-300">על המרצה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                פרופ' תמי תמיר היא חברת סגל בבית הספר למדעי המחשב באוניברסיטת רייכמן. היא השלימה את הדוקטורט במדעי המחשב בטכניון בשנת 2001, אחרי שעבדה מספר שנים בחברת אינטל בצוות ה-<span class="font-latin text-cyan-200">performance enhancement</span>. השלימה פוסט-דוקטורט והרצתה ב-<span class="font-latin text-cyan-200">University of Washington, Seattle</span>. ב-2017 ו-2019 היתה מרצה אורחת ב-<span class="font-latin text-cyan-200">Peking University, Beijing</span>, תחומי המחקר שלה כוללים תכנון וניתוח אלגוריתמים להקצאת משאבים, ותורת המשחקים האלגוריתמית.
+              </p>
+            </div>
+
+            <!-- על ההרצאה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-cyan-300">על ההרצאה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                תורת המשחקים היא ענף מתמטי החוקר קבלת החלטות במצבים שבהם התוצאה עבור כל משתתף תלויה גם בבחירות של האחרים. בהרצאה נכיר מושגים בסיסיים בתחום - הרלוונטים לכלכלה, תעבורה, והקצאת משאבים, נראה דרך דוגמאות מפתיעות מדוע מצבים יציבים, שבהם אף שחקן לא רוצה לשנות את החלטתו, אינם בהכרח הטובים או היעילים ביותר עבור כולם, ונבין כיצד מדעני מחשב מנתחים מערכות עבור משתמשים אנוכיים ומתכננים מערכות חכמות שמכוונות משתמשים כאלה לפתרונות טובים לכולם.
+              </p>
+            </div>
+          </div>
+
+          <!-- עמודת מרצה חזותית -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center bg-navy-950/80 border border-cyan-400/30 rounded-2xl p-6 space-y-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              מרצה אורחת • הרצאה מס' 3
+            </span>
+
+            <div class="relative w-44 h-44 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-sky-300 to-amber-300 shadow-xl shadow-cyan-500/20">
+              <div class="relative w-full h-full rounded-full bg-gradient-to-b from-navy-800 via-navy-900 to-navy-950 flex flex-col items-center justify-center overflow-hidden border-2 border-navy-950">
+                <div id="speakerPortraitFallback3" class="w-full h-full flex flex-col items-center justify-center pt-2 px-3 select-none">
+                  <svg class="w-24 h-24 text-cyan-200" viewBox="0 0 112 112" fill="none" role="img" aria-label="דיוקן מרצה – פרופ' תמי תמיר">
+                    <circle cx="56" cy="56" r="46" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <circle cx="56" cy="39" r="18" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5" />
+                    <path d="M22 96C22 76.1177 37.2223 60 56 60C74.7777 60 90 76.1177 90 96" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="82" cy="28" r="3.5" fill="#facc15" />
+                    <circle cx="30" cy="30" r="2.5" fill="#38bdf8" />
+                  </svg>
+                  <span class="text-xs font-extrabold tracking-wide text-amber-300 -mt-1 pb-2">פרופ' תמי תמיר</span>
+                </div>
+
+                <img
+                  id="speakerPortraitImg3"
+                  src="https://i.ibb.co/spRQPRG4/890d1d7d-a274-48dd-88de-a53db7f3c300.jpg"
+                  alt="פרופ' תמי תמיר"
+                  class="w-full h-full object-cover"
+                  onload="handleSpeakerImgLoad(this, 'speakerPortraitFallback3')"
+                  onerror="handleSpeakerImgError(this, 'speakerPortraitFallback3')"
+                />
+              </div>
+            </div>
+
+            <div class="text-xl font-black text-white">פרופ' תמי תמיר</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- הרצאה מס' 4: כרטיסייה מורחבת מלאה -->
+      <article id="lecture-4" data-status="published" class="tech-card rounded-3xl p-6 sm:p-8 border-cyan-400/45 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
+              הרצאה מס' 4
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              יום רביעי, 31.3.27
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-200 border border-amber-400/30">
+              שעה: 18:30 • ספריית בית הספר
+            </span>
+          </div>
+
+          <button type="button" onclick="openLectureModal(4)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
+            <span>תצוגת כרטיסייה מוגדלת</span>
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- עמודת טקסט: כותרת, על המרצה ועל ההרצאה -->
+          <div class="lg:col-span-8 space-y-5">
+            <div>
+              <div class="text-xs font-bold text-amber-300 mb-1">שם ההרצאה</div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+                על אינטליגנציה מלאכותית: האם מכונות מסוגלות לראות ולהבין?
+              </h3>
+            </div>
+
+            <!-- על המרצה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-amber-300">על המרצה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                פרופ' יעקב הל-אור הוא חבר סגל ודיקן לשעבר של בית הספר למדעי המחשב באוניברסיטת רייכמן. תחומי המחקר שלו כוללים למידת מכונה, ובפרט למידה עמוקה (<span class="font-latin text-cyan-200">Deep Learning</span>), בתחומי הראייה הממוחשבת וחקר המוח. לאורך השנים שימש כיועץ מדעי וכמדען אורח בחברות <span class="font-latin">HP</span> ו-<span class="font-latin">Google</span>, וכן כמדען בכיר בחברת <span class="font-latin">Amazon</span>.
+              </p>
+            </div>
+
+            <!-- על ההרצאה -->
+            <div class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-2">
+              <h4 class="text-base font-extrabold text-cyan-300">על ההרצאה</h4>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                ההרצאה תציג את האתגרים המרכזיים בתחום הראייה הממוחשבת, ותסביר כיצד מהפכת למידת המכונה, ובמיוחד התפתחות הלמידה העמוקה ורשתות הנוירונים, פתחה עידן חדש בהתמודדות עם אתגרים אלו. באמצעות דוגמאות נחשוף את יכולותיהן המרשימות של מערכות בינה מלאכותית (<span class="font-latin text-cyan-200">AI</span>) בזיהוי תמונות, בהבנת שפה, ביצירת תוכן ובפתרון בעיות מורכבות. לצד ההישגים הטכנולוגיים, נעלה את השאלה המרתקת: האם מכונות באמת מסוגלות להבין ולחשוב, ומה בכל זאת מייחד את האינטליגנציה האנושית?
+              </p>
+            </div>
+          </div>
+
+          <!-- עמודת מרצה חזותית -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center bg-navy-950/80 border border-cyan-400/30 rounded-2xl p-6 space-y-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+              מרצה אורח • הרצאה מס' 4
+            </span>
+
+            <div class="relative w-44 h-44 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-sky-300 to-amber-300 shadow-xl shadow-cyan-500/20">
+              <div class="relative w-full h-full rounded-full bg-gradient-to-b from-navy-800 via-navy-900 to-navy-950 flex flex-col items-center justify-center overflow-hidden border-2 border-navy-950">
+                <div id="speakerPortraitFallback4" class="w-full h-full flex flex-col items-center justify-center pt-2 px-3 select-none">
+                  <svg class="w-24 h-24 text-cyan-200" viewBox="0 0 112 112" fill="none" role="img" aria-label="דיוקן מרצה – פרופ' יעקב הל-אור">
+                    <circle cx="56" cy="56" r="46" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <circle cx="56" cy="39" r="18" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5" />
+                    <path d="M22 96C22 76.1177 37.2223 60 56 60C74.7777 60 90 76.1177 90 96" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="82" cy="28" r="3.5" fill="#facc15" />
+                    <circle cx="30" cy="30" r="2.5" fill="#38bdf8" />
+                  </svg>
+                  <span class="text-xs font-extrabold tracking-wide text-amber-300 -mt-1 pb-2">פרופ' יעקב הל-אור</span>
+                </div>
+
+                <img
+                  id="speakerPortraitImg4"
+                  src="https://i.ibb.co/BHdTh1wW/f2fe04ee-c599-4454-b2ab-137d93229d52.jpg"
+                  alt="פרופ' יעקב הל-אור"
+                  class="w-full h-full object-cover"
+                  onload="handleSpeakerImgLoad(this, 'speakerPortraitFallback4')"
+                  onerror="handleSpeakerImgError(this, 'speakerPortraitFallback4')"
+                />
+              </div>
+            </div>
+
+            <div class="text-xl font-black text-white">פרופ' יעקב הל-אור</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- פוטר -->
+  <footer class="border-t border-white/10 bg-navy-950/90 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div>
+        סדרת הרצאות מדע וטכנולוגיה • תכנית עמ"ט בתיכון המושבה (תשפ"ז) • ספריית בית הספר
+      </div>
+      <div class="flex items-center gap-4 no-print">
+        <a href="#overview" class="hover:text-cyan-300 transition">מידע כללי</a>
+        <a href="#credits" class="hover:text-cyan-300 transition">זיכוי ובונוס</a>
+        <a href="#top" class="hover:text-amber-300 transition">חזרה לראש הדף ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- חלון תצוגה מוגדלת לכרטיסיית הרצאה (Modal) -->
+  <div id="lectureModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="tech-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 border-cyan-400/50 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950 mb-2"></span>
+          <h3 id="modalTitle" class="text-2xl font-black text-white"></h3>
+          <p id="modalMeta" class="text-xs sm:text-sm text-cyan-300 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeLectureModal()" aria-label="סגירת חלון" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-1.5">
+          <div id="modalSpeakerLabel" class="text-sm font-extrabold text-amber-300"></div>
+          <p id="modalSpeakerBio" class="text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-1.5">
+          <div class="text-sm font-extrabold text-cyan-300">על ההרצאה</div>
+          <p id="modalSummary" class="text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-4 text-xs sm:text-sm text-amber-100 leading-relaxed">
+          <strong class="text-amber-300">זיכוי נוכחות:</strong> כיתה י' – נקודה אחת לציון המחצית במקצועות המגמה הרלוונטיים; שכבות י"א–י"ב – עד נקודה להרצאה ועד 3 נקודות בונוס לציון השנתי.
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeLectureModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-cyan-500 text-navy-950 hover:bg-cyan-400 transition cursor-pointer">
+          סגירה
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // נתוני ההרצאות עבור חלון התצוגה המוגדלת וסינון
+    const LECTURES_DATA = {
+      1: {
+        badge: 'הרצאה מס\' 1 • יום רביעי, 23.12.26',
+        title: '"בינה מלאכותית - עבר, הווה ותרחישים לעתיד"',
+        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
+        speakerLabel: 'על המרצה',
+        speakerBio: 'ערן יריב הוא Partner Engineering Manager במיקרוסופט, עם 28 שנות ניסיון בחברה. בוגר הטכניון, כיהן בתפקידי הנהגה בארצות הברית ובמרכז הפיתוח של מיקרוסופט בישראל. ב-15 השנים האחרונות מתמקד בבינה מלאכותית ובעיבוד שפה טבעית, כולל Bing ו-Cortana. כיום הוא מוביל מרכזי ב-Microsoft 365 Copilot, ואחראי על Teams Meeting Copilot, Intelligent Recap ו-BizChat.',
+        summary: 'ההרצאה תסקור את התפתחות הבינה המלאכותית, מהמערכות מבוססות הכללים של העשורים הראשונים, דרך מהפכת הלמידה העמוקה, ועד המודלים הגדולים שמניעים היום עוזרים חכמים וסוכנים אוטונומיים. נבחן כיצד הטכנולוגיה כבר משנה את האופן שבו אנחנו עובדים, לומדים ומקבלים החלטות. לסיום, נציג כמה תרחישים אפשריים לעתיד, מהאופטימי ועד המאתגר, ונדון בהזדמנויות, בסיכונים ובשאלות האתיות והחברתיות שעומדות בפנינו.'
+      },
+      2: {
+        badge: 'הרצאה מס\' 2 • יום רביעי, 13.1.27',
+        title: 'פרטים יתווספו בקרוב',
+        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
+        speakerLabel: 'על המרצה',
+        speakerBio: 'פרטי המרצה ורקעו המקצועי יעודכנו כאן מיד עם קבלת המענה.',
+        summary: 'תקציר נושאי ההרצאה יפורסם בקרוב כחלק מתכנית הסדרה של עמ"ט.'
+      },
+      3: {
+        badge: 'הרצאה מס\' 3 • יום רביעי, 3.2.27',
+        title: 'הצצה לתורת המשחקים',
+        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
+        speakerLabel: 'על המרצה',
+        speakerBio: 'פרופ\' תמי תמיר היא חברת סגל בבית הספר למדעי המחשב באוניברסיטת רייכמן. היא השלימה את הדוקטורט במדעי המחשב בטכניון בשנת 2001, אחרי שעבדה מספר שנים בחברת אינטל בצוות ה-performance enhancement. השלימה פוסט-דוקטורט והרצתה ב-University of Washington, Seattle. ב-2017 ו-2019 היתה מרצה אורחת ב-Peking University, Beijing, תחומי המחקר שלה כוללים תכנון וניתוח אלגוריתמים להקצאת משאבים, ותורת המשחקים האלגוריתמית.',
+        summary: 'תורת המשחקים היא ענף מתמטי החוקר קבלת החלטות במצבים שבהם התוצאה עבור כל משתתף תלויה גם בבחירות של האחרים. בהרצאה נכיר מושגים בסיסיים בתחום - הרלוונטים לכלכלה, תעבורה, והקצאת משאבים, נראה דרך דוגמאות מפתיעות מדוע מצבים יציבים, שבהם אף שחקן לא רוצה לשנות את החלטתו, אינם בהכרח הטובים או היעילים ביותר עבור כולם, ונבין כיצד מדעני מחשב מנתחים מערכות עבור משתמשים אנוכיים ומתכננים מערכות חכמות שמכוונות משתמשים כאלה לפתרונות טובים לכולם.'
+      },
+      4: {
+        badge: 'הרצאה מס\' 4 • יום רביעי, 31.3.27',
+        title: 'על אינטליגנציה מלאכותית: האם מכונות מסוגלות לראות ולהבין?',
+        meta: 'שעת התחלה: 18:30 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
+        speakerLabel: 'על המרצה',
+        speakerBio: 'פרופ\' יעקב הל-אור הוא חבר סגל ודיקן לשעבר של בית הספר למדעי המחשב באוניברסיטת רייכמן. תחומי המחקר שלו כוללים למידת מכונה, ובפרט למידה עמוקה (Deep Learning), בתחומי הראייה הממוחשבת וחקר המוח. לאורך השנים שימש כיועץ מדעי וכמדען אורח בחברות HP ו-Google, וכן כמדען בכיר בחברת Amazon.',
+        summary: 'ההרצאה תציג את האתגרים המרכזיים בתחום הראייה הממוחשבת, ותסביר כיצד מהפכת למידת המכונה, ובמיוחד התפתחות הלמידה העמוקה ורשתות הנוירונים, פתחה עידן חדש בהתמודדות עם אתגרים אלו. באמצעות דוגמאות נחשוף את יכולותיהן המרשימות של מערכות בינה מלאכותית (AI) בזיהוי תמונות, בהבנת שפה, ביצירת תוכן ובפתרון בעיות מורכבות. לצד ההישגים הטכנולוגיים, נעלה את השאלה המרתקת: האם מכונות באמת מסוגלות להבין ולחשוב, ומה בכל זאת מייחד את האינטליגנציה האנושית?'
+      }
+    };
+
+    /**
+     * גלילה אל כרטיסיית ההרצאה המבוקשת והדגשתה החזותית
+     */
+    function focusLecture(lectureNumber, event) {
+      try {
+        if (event) event.preventDefault();
+        filterLectures('all');
+        const target = document.getElementById(`lecture-${lectureNumber}`);
+        if (!target) return;
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('highlight-pulse');
+        void target.offsetWidth;
+        target.classList.add('highlight-pulse');
+      } catch (err) {
+        console.error('שגיאה במעבר להרצאה:', err);
+      }
+    }
+
+    /**
+     * סינון כרטיסיות ההרצאות לפי סטטוס (הכל / פרטים מלאים / יתווספו בקרוב)
+     */
+    function filterLectures(mode) {
+      try {
+        const cards = document.querySelectorAll('#lectures-grid article[data-status]');
+        cards.forEach((card) => {
+          const status = card.getAttribute('data-status');
+          const show =
+            mode === 'all' ||
+            (mode === 'published' && status === 'published') ||
+            (mode === 'upcoming' && status === 'upcoming');
+          card.style.display = show ? '' : 'none';
+        });
+
+        const buttons = {
+          all: document.getElementById('filter-all'),
+          published: document.getElementById('filter-published'),
+          upcoming: document.getElementById('filter-upcoming')
+        };
+
+        Object.entries(buttons).forEach(([key, btn]) => {
+          if (!btn) return;
+          if (key === mode) {
+            btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-navy-950 transition cursor-pointer';
+          } else {
+            btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-850 text-slate-200 border border-white/15 hover:border-cyan-400/40 transition cursor-pointer';
+          }
+        });
+      } catch (err) {
+        console.error('שגיאה בסינון ההרצאות:', err);
+      }
+    }
+
+    /**
+     * פתיחת חלון תצוגה מוגדלת לכרטיסיית הרצאה
+     */
+    function openLectureModal(lectureNumber) {
+      try {
+        const data = LECTURES_DATA[lectureNumber];
+        if (!data) return;
+
+        document.getElementById('modalBadge').textContent = data.badge;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalMeta').textContent = data.meta;
+        document.getElementById('modalSpeakerLabel').textContent = data.speakerLabel;
+        document.getElementById('modalSpeakerBio').textContent = data.speakerBio;
+        document.getElementById('modalSummary').textContent = data.summary;
+
+        const modal = document.getElementById('lectureModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } catch (err) {
+        console.error('שגיאה בפתיחת חלון ההרצאה:', err);
+      }
+    }
+
+    /**
+     * סגירת חלון התצוגה המוגדלת
+     */
+    function closeLectureModal() {
+      const modal = document.getElementById('lectureModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLectureModal();
+    });
+
+    document.getElementById('lectureModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lectureModal') closeLectureModal();
+    });
+
+    /**
+     * טיפול בטעינה מוצלחת של תמונת מרצה
+     */
+    function handleSpeakerImgLoad(imgEl, fallbackId) {
+      try {
+        if (!imgEl || !imgEl.getAttribute('src') || imgEl.getAttribute('src').trim() === '') {
+          handleSpeakerImgError(imgEl, fallbackId);
+          return;
+        }
+        const fallbackEl = document.getElementById(fallbackId);
+        if (fallbackEl) fallbackEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+      } catch (err) {
+        handleSpeakerImgError(imgEl, fallbackId);
+      }
+    }
+
+    /**
+     * מנגנון נפילה בטוח: מוודא שלא יוצג אייקון תמונה שבורה ומשאיר את הדיוקן הגרפי המעוצב פעיל
+     */
+    function handleSpeakerImgError(imgEl, fallbackId) {
+      try {
+        if (imgEl) {
+          imgEl.classList.add('hidden');
+          imgEl.removeAttribute('src');
+        }
+        const fallbackEl = document.getElementById(fallbackId);
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+      } catch (err) {
+        console.error('שגיאה בטיפול בגיבוי דיוקן המרצה:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const pairs = [
+        ['speakerPortraitImg1', 'speakerPortraitFallback1'],
+        ['speakerPortraitImg3', 'speakerPortraitFallback3'],
+        ['speakerPortraitImg4', 'speakerPortraitFallback4']
+      ];
+      pairs.forEach(([imgId, fbId]) => {
+        const portraitImg = document.getElementById(imgId);
+        if (portraitImg && (!portraitImg.getAttribute('src') || portraitImg.getAttribute('src').trim() === '')) {
+          handleSpeakerImgError(portraitImg, fbId);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
