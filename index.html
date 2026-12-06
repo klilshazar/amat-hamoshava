@@ -250,7 +250,7 @@
             <button type="button" onclick="focusLecture(2)" class="text-right px-4 py-3 rounded-2xl bg-navy-900/80 hover:bg-navy-800 border border-white/15 hover:border-cyan-400/40 transition cursor-pointer group min-w-0">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="font-bold text-slate-300 whitespace-nowrap">הרצאה 2 • 13.1.27</span>
-                <span class="text-[11px] text-slate-400 whitespace-nowrap">18:00 • לכרטיסייה ←</span>
+                <span class="text-[11px] text-slate-400 whitespace-nowrap">18:00 • לצפייה ←</span>
               </div>
               <div class="text-xs sm:text-sm font-bold text-white truncate mt-1 group-hover:text-cyan-200">
                 פרטים יתווספו בקרוב
@@ -362,11 +362,6 @@
               שעה: 18:00 • ספריית בית הספר
             </span>
           </div>
-
-          <button type="button" onclick="openLectureModal(1)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
-            <span>תצוגת כרטיסייה מוגדלת</span>
-            <span aria-hidden="true">⤢</span>
-          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -434,10 +429,6 @@
           <h3 class="text-xl font-extrabold text-white">פרטים יתווספו בקרוב</h3>
           <p class="text-sm text-slate-300">פרטי המרצה, רקעו ותקציר ההרצאה יעודכנו כאן מיד עם קבלת המענה.</p>
         </div>
-
-        <button type="button" onclick="openLectureModal(2)" class="no-print shrink-0 py-2.5 px-5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-cyan-200 border border-cyan-400/25 transition cursor-pointer">
-          צפייה בכרטיסיית ההרצאה
-        </button>
       </article>
 
       <!-- הרצאה מס' 3 -->
@@ -454,11 +445,6 @@
               שעה: 18:00 • ספריית בית הספר
             </span>
           </div>
-
-          <button type="button" onclick="openLectureModal(3)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
-            <span>תצוגת כרטיסייה מוגדלת</span>
-            <span aria-hidden="true">⤢</span>
-          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -528,11 +514,6 @@
               שעה: 18:30 • ספריית בית הספר
             </span>
           </div>
-
-          <button type="button" onclick="openLectureModal(4)" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">
-            <span>תצוגת כרטיסייה מוגדלת</span>
-            <span aria-hidden="true">⤢</span>
-          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -649,80 +630,7 @@
     </div>
   </footer>
 
-  <!-- חלון תצוגה מוגדלת -->
-  <div id="lectureModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="tech-card max-w-2xl w-full rounded-3xl p-5 sm:p-8 border-cyan-400/50 space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-        <div>
-          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950 mb-2"></span>
-          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-white"></h3>
-          <p id="modalMeta" class="text-xs sm:text-sm text-cyan-300 mt-1"></p>
-        </div>
-        <button type="button" onclick="closeLectureModal()" aria-label="סגירת חלון" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer shrink-0">
-          ✕
-        </button>
-      </div>
-
-      <div class="space-y-4">
-        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-1.5">
-          <div id="modalSpeakerLabel" class="text-sm font-extrabold text-amber-300"></div>
-          <p id="modalSpeakerBio" class="text-sm text-slate-200 leading-relaxed"></p>
-        </div>
-
-        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-1.5">
-          <div class="text-sm font-extrabold text-cyan-300">על ההרצאה</div>
-          <p id="modalSummary" class="text-sm text-slate-200 leading-relaxed"></p>
-        </div>
-
-        <div class="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-4 text-xs sm:text-sm text-amber-100 leading-relaxed">
-          <strong class="text-amber-300">בונוס נוכחות:</strong> כיתה י' – נקודה אחת לציון המחצית במקצועות המגמה הרלוונטיים; שכבות י"א–י"ב – עד נקודה להרצאה ועד 3 נקודות בונוס לציון השנתי.
-        </div>
-      </div>
-
-      <div class="flex justify-end pt-2">
-        <button type="button" onclick="closeLectureModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-cyan-500 text-navy-950 hover:bg-cyan-400 transition cursor-pointer">
-          סגירה
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const LECTURES_DATA = {
-      1: {
-        badge: 'הרצאה מס\' 1 • יום רביעי, 23.12.26',
-        title: '"בינה מלאכותית - עבר, הווה ותרחישים לעתיד"',
-        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
-        speakerLabel: 'על המרצה',
-        speakerBio: 'ערן יריב הוא Partner Engineering Manager במיקרוסופט, עם 28 שנות ניסיון בחברה. בוגר הטכניון, כיהן בתפקידי הנהגה בארצות הברית ובמרכז הפיתוח של מיקרוסופט בישראל. ב-15 השנים האחרונות מתמקד בבינה מלאכותית ובעיבוד שפה טבעית, כולל Bing ו-Cortana. כיום הוא מוביל מרכזי ב-Microsoft 365 Copilot, ואחראי על Teams Meeting Copilot, Intelligent Recap ו-BizChat.',
-        summary: 'ההרצאה תסקור את התפתחות הבינה המלאכותית, מהמערכות מבוססות הכללים של העשורים הראשונים, דרך מהפכת הלמידה העמוקה, ועד המודלים הגדולים שמניעים היום עוזרים חכמים וסוכנים אוטונומיים. נבחן כיצד הטכנולוגיה כבר משנה את האופן שבו אנחנו עובדים, לומדים ומקבלים החלטות. לסיום, נציג כמה תרחישים אפשריים לעתיד, מהאופטימי ועד המאתגר, ונדון בהזדמנויות, בסיכונים ובשאלות האתיות והחברתיות שעומדות בפנינו.'
-      },
-      2: {
-        badge: 'הרצאה מס\' 2 • יום רביעי, 13.1.27',
-        title: 'פרטים יתווספו בקרוב',
-        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
-        speakerLabel: 'על המרצה',
-        speakerBio: 'פרטי המרצה ורקעו המקצועי יעודכנו כאן מיד עם קבלת המענה.',
-        summary: 'תקציר נושאי ההרצאה יפורסם בקרוב כחלק מתכנית הסדרה של עמ"ט.'
-      },
-      3: {
-        badge: 'הרצאה מס\' 3 • יום רביעי, 3.2.27',
-        title: 'הצצה לתורת המשחקים',
-        meta: 'שעת התחלה: 18:00 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
-        speakerLabel: 'על המרצה',
-        speakerBio: 'פרופ\' תמי תמיר היא חברת סגל בבית הספר למדעי המחשב באוניברסיטת רייכמן. היא השלימה את הדוקטורט במדעי המחשב בטכניון בשנת 2001, אחרי שעבדה מספר שנים בחברת אינטל בצוות ה-performance enhancement. השלימה פוסט-דוקטורט והרצתה ב-University of Washington, Seattle. ב-2017 ו-2019 היתה מרצה אורחת ב-Peking University, Beijing, תחומי המחקר שלה כוללים תכנון וניתוח אלגוריתמים להקצאת משאבים, ותורת המשחקים האלגוריתמית.',
-        summary: 'תורת המשחקים היא ענף מתמטי החוקר קבלת החלטות במצבים שבהם התוצאה עבור כל משתתף תלויה גם בבחירות של האחרים. בהרצאה נכיר מושגים בסיסיים בתחום - הרלוונטים לכלכלה, תעבורה, והקצאת משאבים, נראה דרך דוגמאות מפתיעות מדוע מצבים יציבים, שבהם אף שחקן לא רוצה לשנות את החלטתו, אינם בהכרח הטובים או היעילים ביותר עבור כולם, ונבין כיצד מדעני מחשב מנתחים מערכות עבור משתמשים אנוכיים ומתכננים מערכות חכמות שמכוונות משתמשים כאלה לפתרונות טובים לכולם.'
-      },
-      4: {
-        badge: 'הרצאה מס\' 4 • יום רביעי, 31.3.27',
-        title: 'על אינטליגנציה מלאכותית: האם מכונות מסוגלות לראות ולהבין?',
-        meta: 'שעת התחלה: 18:30 (משך: כשעה עד שעה ורבע) • מיקום: ספריית בית הספר',
-        speakerLabel: 'על המרצה',
-        speakerBio: 'פרופ\' יעקב הל-אור הוא חבר סגל ודיקן לשעבר של בית הספר למדעי המחשב באוניברסיטת רייכמן. תחומי המחקר שלו כוללים למידת מכונה, ובפרט למידה עמוקה (Deep Learning), בתחומי הראייה הממוחשבת וחקר המוח. לאורך השנים שימש כיועץ מדעי וכמדען אורח בחברות HP ו-Google, וכן כמדען בכיר בחברת Amazon.',
-        summary: 'ההרצאה תציג את האתגרים המרכזיים בתחום הראייה הממוחשבת, ותסביר כיצד מהפכת למידת המכונה, ובמיוחד התפתחות הלמידה העמוקה ורשתות הנוירונים, פתחה עידן חדש בהתמודדות עם אתגרים אלו. באמצעות דוגמאות נחשוף את יכולותיהן המרשימות של מערכות בינה מלאכותית (AI) בזיהוי תמונות, בהבנת שפה, ביצירת תוכן ובפתרון בעיות מורכבות. לצד ההישגים הטכנולוגיים, נעלה את השאלה המרתקת: האם מכונות באמת מסוגלות להבין ולחשוב, ומה בכל זאת מייחד את האינטליגנציה האנושית?'
-      }
-    };
-
     const VALID_TARGETS = ['overview', '1', '2', '3', '4', 'credits'];
     let activeNavTarget = 'overview';
     let manualFocusUntil = 0;
@@ -914,41 +822,6 @@
         console.error('שגיאה בסינון ההרצאות:', err);
       }
     }
-
-    function openLectureModal(lectureNumber) {
-      try {
-        const data = LECTURES_DATA[lectureNumber];
-        if (!data) return;
-
-        document.getElementById('modalBadge').textContent = data.badge;
-        document.getElementById('modalTitle').textContent = data.title;
-        document.getElementById('modalMeta').textContent = data.meta;
-        document.getElementById('modalSpeakerLabel').textContent = data.speakerLabel;
-        document.getElementById('modalSpeakerBio').textContent = data.speakerBio;
-        document.getElementById('modalSummary').textContent = data.summary;
-
-        const modal = document.getElementById('lectureModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } catch (err) {
-        console.error('שגיאה בפתיחת חלון ההרצאה:', err);
-      }
-    }
-
-    function closeLectureModal() {
-      const modal = document.getElementById('lectureModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLectureModal();
-    });
-
-    document.getElementById('lectureModal').addEventListener('click', (e) => {
-      if (e.target.id === 'lectureModal') closeLectureModal();
-    });
 
     function handleSpeakerImgLoad(imgEl, fallbackId) {
       try {
