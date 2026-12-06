@@ -101,8 +101,18 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
-          <div class="h-10 px-2.5 rounded-xl bg-gradient-to-br from-cyan-500/25 to-amber-400/20 border border-cyan-400/40 flex items-center justify-center text-amber-300 font-extrabold text-xs shrink-0 group-hover:border-amber-300 transition whitespace-nowrap">
-            עמ"ט במושבה
+          <div class="w-11 h-11 rounded-xl bg-white/95 border border-cyan-400/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm group-hover:border-amber-300 transition">
+            <span id="navEmblemFallback" class="hidden text-[11px] font-black text-navy-950 leading-tight text-center px-1">המושבה</span>
+            <img
+              id="navEmblemImg"
+              src="https://i.ibb.co/S43d5Sjq/7815c213-9785-4f73-a63d-b43672b1a60b.jpg"
+              alt="סמל תיכון המושבה"
+              class="w-full h-full object-contain p-0.5"
+              loading="eager"
+              decoding="async"
+              onload="handleSpeakerImgLoad(this, 'navEmblemFallback')"
+              onerror="handleSpeakerImgError(this, 'navEmblemFallback')"
+            />
           </div>
           <div class="leading-tight min-w-0">
             <div class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">סדרת הרצאות מדע וטכנולוגיה</div>
@@ -157,13 +167,31 @@
       <div class="relative z-10 space-y-7">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
           <div class="max-w-3xl space-y-4">
-            <div class="inline-flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">
-                תכנית עמ"ט בתיכון המושבה • תשפ"ז
-              </span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">
-                4 מפגשי מדע וטכנולוגיה • ספריית בית הספר
-              </span>
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 border-2 border-amber-300/80 shadow-lg shadow-cyan-950/50 flex items-center justify-center overflow-hidden shrink-0">
+                <div id="heroEmblemFallback" class="hidden flex-col items-center justify-center px-2 text-center select-none">
+                  <span class="text-xs sm:text-sm font-black text-navy-950 leading-tight">תיכון המושבה</span>
+                </div>
+                <img
+                  id="heroEmblemImg"
+                  src="https://i.ibb.co/S43d5Sjq/7815c213-9785-4f73-a63d-b43672b1a60b.jpg"
+                  alt="סמל תיכון המושבה"
+                  class="w-full h-full object-contain p-1.5"
+                  loading="eager"
+                  decoding="async"
+                  onload="handleSpeakerImgLoad(this, 'heroEmblemFallback')"
+                  onerror="handleSpeakerImgError(this, 'heroEmblemFallback')"
+                />
+              </div>
+
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                  תכנית עמ"ט בתיכון המושבה • תשפ"ז
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">
+                  4 מפגשי מדע וטכנולוגיה • ספריית בית הספר
+                </span>
+              </div>
             </div>
 
             <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
@@ -832,6 +860,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const pairs = [
+        ['navEmblemImg', 'navEmblemFallback'],
+        ['heroEmblemImg', 'heroEmblemFallback'],
         ['speakerPortraitImg1', 'speakerPortraitFallback1'],
         ['speakerPortraitImg3', 'speakerPortraitFallback3'],
         ['speakerPortraitImg4', 'speakerPortraitFallback4']
