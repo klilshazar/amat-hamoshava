@@ -100,7 +100,7 @@
   <header class="sticky top-0 z-40 no-print bg-navy-950/90 backdrop-blur-md border-b border-cyan-400/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between min-h-24 py-2 gap-3">
-        <a href="#top" class="flex items-center gap-3 sm:gap-4 min-w-0 group">
+        <a href="#top" onclick="focusSection('overview', event)" class="flex items-center gap-3 sm:gap-4 min-w-0 group">
           <div class="w-[88px] h-[88px] rounded-2xl bg-white/95 border border-cyan-400/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm group-hover:border-amber-300 transition">
             <span id="navEmblemFallback" class="hidden text-xs font-black text-navy-950 leading-tight text-center px-1.5">המושבה</span>
             <img
@@ -121,19 +121,19 @@
         </a>
 
         <nav aria-label="ניווט ראשי" class="hidden lg:flex items-center gap-1 text-sm font-medium">
-          <a href="#overview" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">מידע כללי</a>
-          <a href="#credits" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">זיכוי ובונוס</a>
-          <a id="desktop-nav-1" href="#lecture-1" onclick="focusLecture(1, event)" class="desktop-lecture-link px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 1 (23.12)</a>
-          <a id="desktop-nav-2" href="#lecture-2" onclick="focusLecture(2, event)" class="desktop-lecture-link px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">הרצאה 2 (13.1)</a>
-          <a id="desktop-nav-3" href="#lecture-3" onclick="focusLecture(3, event)" class="desktop-lecture-link px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 3 (3.2)</a>
-          <a id="desktop-nav-4" href="#lecture-4" onclick="focusLecture(4, event)" class="desktop-lecture-link px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 4 (31.3)</a>
+          <a id="desktop-nav-overview" data-nav-target="overview" href="#overview" onclick="focusSection('overview', event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">מידע כללי</a>
+          <a id="desktop-nav-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">זיכוי ובונוס</a>
+          <a id="desktop-nav-1" data-nav-target="1" href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 1 (23.12)</a>
+          <a id="desktop-nav-2" data-nav-target="2" href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition">הרצאה 2 (13.1)</a>
+          <a id="desktop-nav-3" data-nav-target="3" href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 3 (3.2)</a>
+          <a id="desktop-nav-4" data-nav-target="4" href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition">הרצאה 4 (31.3)</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 transition cursor-pointer">
             <span>הדפסה / PDF</span>
           </button>
-          <a href="#lectures-grid" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-amber-400 to-yellow-300 text-navy-950 hover:brightness-105 shadow-md transition whitespace-nowrap">
+          <a href="#lectures-grid" onclick="focusLecture(1, event)" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-amber-400 to-yellow-300 text-navy-950 hover:brightness-105 shadow-md transition whitespace-nowrap">
             <span>לכל ההרצאות</span>
             <span aria-hidden="true">←</span>
           </a>
@@ -142,12 +142,12 @@
 
       <!-- פס קפיצה מהיר למסכים קטנים ובינוניים -->
       <div id="mobile-lecture-strip" class="flex lg:hidden items-center gap-2 pb-2.5 overflow-x-auto text-xs font-semibold">
-        <a href="#overview" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap">מידע כללי</a>
-        <a href="#credits" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap">זיכוי ובונוס</a>
-        <a id="mobile-chip-1" data-lecture-chip="1" href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-1.5 rounded-full bg-cyan-500 text-navy-950 font-extrabold border border-amber-300 shadow-sm whitespace-nowrap transition">1 • 23.12.26</a>
-        <a id="mobile-chip-2" data-lecture-chip="2" href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap transition">2 • 13.1.27</a>
-        <a id="mobile-chip-3" data-lecture-chip="3" href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">3 • 3.2.27</a>
-        <a id="mobile-chip-4" data-lecture-chip="4" href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">4 • 31.3.27</a>
+        <a id="mobile-chip-overview" data-nav-target="overview" href="#overview" onclick="focusSection('overview', event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition">מידע כללי</a>
+        <a id="mobile-chip-credits" data-nav-target="credits" href="#credits" onclick="focusSection('credits', event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition">זיכוי ובונוס</a>
+        <a id="mobile-chip-1" data-nav-target="1" href="#lecture-1" onclick="focusLecture(1, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">1 • 23.12.26</a>
+        <a id="mobile-chip-2" data-nav-target="2" href="#lecture-2" onclick="focusLecture(2, event)" class="px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap transition">2 • 13.1.27</a>
+        <a id="mobile-chip-3" data-nav-target="3" href="#lecture-3" onclick="focusLecture(3, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">3 • 3.2.27</a>
+        <a id="mobile-chip-4" data-nav-target="4" href="#lecture-4" onclick="focusLecture(4, event)" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition">4 • 31.3.27</a>
       </div>
     </div>
   </header>
@@ -273,7 +273,7 @@
     </section>
 
     <!-- מידע כללי ולוחות זמנים -->
-    <section id="overview" class="space-y-5">
+    <section id="overview" data-nav-section="overview" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-bold text-cyan-400 tracking-wider">מידע כללי ותכנית הסדרה</span>
@@ -319,7 +319,7 @@
     </section>
 
     <!-- זיכוי ובונוס -->
-    <section id="credits" class="tech-card rounded-3xl p-5 sm:p-8 border-amber-400/30 space-y-6">
+    <section id="credits" data-nav-section="credits" class="tech-card rounded-3xl p-5 sm:p-8 border-amber-400/30 space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
@@ -383,7 +383,7 @@
       </div>
 
       <!-- הרצאה מס' 1 -->
-      <article id="lecture-1" data-lecture-num="1" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-1" data-nav-section="1" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -461,7 +461,7 @@
       </article>
 
       <!-- הרצאה מס' 2 -->
-      <article id="lecture-2" data-lecture-num="2" data-status="upcoming" class="tech-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <article id="lecture-2" data-nav-section="2" data-status="upcoming" class="tech-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
@@ -479,7 +479,7 @@
       </article>
 
       <!-- הרצאה מס' 3 -->
-      <article id="lecture-3" data-lecture-num="3" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-3" data-nav-section="3" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -557,7 +557,7 @@
       </article>
 
       <!-- הרצאה מס' 4 -->
-      <article id="lecture-4" data-lecture-num="4" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-4" data-nav-section="4" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -644,9 +644,9 @@
         סדרת הרצאות מדע וטכנולוגיה • תכנית עמ"ט בתיכון המושבה (תשפ"ז) • ספריית בית הספר
       </div>
       <div class="flex items-center gap-4 no-print">
-        <a href="#overview" class="hover:text-cyan-300 transition">מידע כללי</a>
-        <a href="#credits" class="hover:text-cyan-300 transition">זיכוי ובונוס</a>
-        <a href="#top" class="hover:text-amber-300 transition">חזרה לראש הדף ↑</a>
+        <a href="#overview" onclick="focusSection('overview', event)" class="hover:text-cyan-300 transition">מידע כללי</a>
+        <a href="#credits" onclick="focusSection('credits', event)" class="hover:text-cyan-300 transition">זיכוי ובונוס</a>
+        <a href="#top" onclick="focusSection('overview', event)" class="hover:text-amber-300 transition">חזרה לראש הדף ↑</a>
       </div>
     </div>
   </footer>
@@ -725,93 +725,142 @@
       }
     };
 
-    let activeLectureNum = 1;
+    const VALID_TARGETS = ['overview', 'credits', '1', '2', '3', '4'];
+    let activeNavTarget = 'overview';
     let manualFocusUntil = 0;
 
-    function setActiveLectureIndicator(lectureNumber, bringChipIntoView = false) {
-      try {
-        const num = Number(lectureNumber);
-        if (![1, 2, 3, 4].includes(num)) return;
-        activeLectureNum = num;
+    function getInactiveDesktopClass(targetId) {
+      if (targetId === '2') {
+        return 'px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition';
+      }
+      if (['1', '3', '4'].includes(targetId)) {
+        return 'px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition';
+      }
+      return 'px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition';
+    }
 
-        const mobileChips = document.querySelectorAll('#mobile-lecture-strip [data-lecture-chip]');
+    function getInactiveMobileClass(targetId) {
+      if (targetId === '2') {
+        return 'px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap transition';
+      }
+      if (['1', '3', '4'].includes(targetId)) {
+        return 'px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition';
+      }
+      return 'px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-200 whitespace-nowrap transition';
+    }
+
+    function setActiveNavTarget(targetId, bringChipIntoView = false) {
+      try {
+        const key = String(targetId);
+        if (!VALID_TARGETS.includes(key)) return;
+        activeNavTarget = key;
+
+        const mobileChips = document.querySelectorAll('#mobile-lecture-strip [data-nav-target]');
         mobileChips.forEach((chip) => {
-          const chipNum = Number(chip.getAttribute('data-lecture-chip'));
-          const isUpcoming = chipNum === 2;
-          if (chipNum === num) {
+          const chipKey = String(chip.getAttribute('data-nav-target'));
+          if (chipKey === key) {
             chip.className = 'px-3 py-1.5 rounded-full bg-cyan-500 text-navy-950 font-extrabold border border-amber-300 shadow-sm whitespace-nowrap transition';
             if (bringChipIntoView) {
               chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             }
-          } else if (isUpcoming) {
-            chip.className = 'px-3 py-1.5 rounded-full bg-navy-850 border border-white/10 text-slate-300 whitespace-nowrap transition';
           } else {
-            chip.className = 'px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 whitespace-nowrap transition';
+            chip.className = getInactiveMobileClass(chipKey);
           }
         });
 
-        [1, 2, 3, 4].forEach((idx) => {
-          const link = document.getElementById(`desktop-nav-${idx}`);
-          if (!link) return;
-          const isUpcoming = idx === 2;
-          if (idx === num) {
-            link.className = 'desktop-lecture-link px-3 py-2 rounded-lg bg-cyan-500/20 text-amber-300 font-bold border border-cyan-400/40 transition';
-          } else if (isUpcoming) {
-            link.className = 'desktop-lecture-link px-3 py-2 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-white/5 transition';
+        const desktopLinks = document.querySelectorAll('header nav [data-nav-target]');
+        desktopLinks.forEach((link) => {
+          const linkKey = String(link.getAttribute('data-nav-target'));
+          if (linkKey === key) {
+            link.className = 'px-3 py-2 rounded-lg bg-cyan-500/20 text-amber-300 font-bold border border-cyan-400/40 transition';
           } else {
-            link.className = 'desktop-lecture-link px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-cyan-500/15 transition';
+            link.className = getInactiveDesktopClass(linkKey);
           }
         });
       } catch (err) {
-        console.error('שגיאה בעדכון סימון ההרצאה הפעילה:', err);
+        console.error('שגיאה בעדכון סימון הניווט הפעיל:', err);
       }
     }
 
-    function updateActiveLectureOnScroll() {
+    function updateActiveNavOnScroll() {
       try {
         if (Date.now() < manualFocusUntil) return;
 
+        if (window.scrollY < 140) {
+          if (activeNavTarget !== 'overview') {
+            setActiveNavTarget('overview', false);
+          }
+          return;
+        }
+
         const headerEl = document.querySelector('header');
         const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 96;
-        const anchorY = headerHeight + (window.innerHeight - headerHeight) * 0.35;
+        const anchorY = headerHeight + (window.innerHeight - headerHeight) * 0.28;
 
-        const articles = Array.from(document.querySelectorAll('#lectures-grid article[data-lecture-num]'))
-          .filter((el) => el.style.display !== 'none');
+        const candidates = Array.from(document.querySelectorAll('[data-nav-section]')).filter((el) => {
+          if (el.offsetParent === null) return false;
+          const style = window.getComputedStyle(el);
+          return style.display !== 'none' && style.visibility !== 'hidden';
+        });
 
-        if (!articles.length) return;
+        if (!candidates.length) return;
 
-        let bestNum = activeLectureNum;
+        let bestKey = 'overview';
         let bestDistance = Infinity;
 
-        articles.forEach((article) => {
-          const rect = article.getBoundingClientRect();
-          const num = Number(article.getAttribute('data-lecture-num'));
+        candidates.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          const key = String(sec.getAttribute('data-nav-section'));
           if (anchorY >= rect.top && anchorY <= rect.bottom) {
-            const dist = Math.abs(anchorY - (rect.top + Math.min(rect.height, 260) * 0.5));
+            const dist = Math.abs(anchorY - (rect.top + Math.min(rect.height, 240) * 0.45));
             if (dist < bestDistance) {
               bestDistance = dist;
-              bestNum = num;
+              bestKey = key;
             }
           }
         });
 
         if (bestDistance === Infinity) {
-          articles.forEach((article) => {
-            const rect = article.getBoundingClientRect();
-            const num = Number(article.getAttribute('data-lecture-num'));
+          candidates.forEach((sec) => {
+            const rect = sec.getBoundingClientRect();
+            const key = String(sec.getAttribute('data-nav-section'));
             const dist = Math.abs(rect.top - (headerHeight + 24));
             if (dist < bestDistance) {
               bestDistance = dist;
-              bestNum = num;
+              bestKey = key;
             }
           });
         }
 
-        if (bestNum !== activeLectureNum) {
-          setActiveLectureIndicator(bestNum, true);
+        if (bestKey !== activeNavTarget) {
+          setActiveNavTarget(bestKey, true);
         }
       } catch (err) {
-        console.error('שגיאה בזיהוי ההרצאה בגלילה:', err);
+        console.error('שגיאה בזיהוי המקטע בגלילה:', err);
+      }
+    }
+
+    function focusSection(sectionId, event) {
+      try {
+        if (event) event.preventDefault();
+        const key = String(sectionId);
+        setActiveNavTarget(key, true);
+        manualFocusUntil = Date.now() + 900;
+
+        if (key === 'overview' && (!document.getElementById('overview') || window.scrollY < 40)) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const target = document.getElementById(key);
+        if (!target) return;
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.remove('highlight-pulse');
+        void target.offsetWidth;
+        target.classList.add('highlight-pulse');
+      } catch (err) {
+        console.error('שגיאה במעבר למקטע:', err);
       }
     }
 
@@ -819,10 +868,11 @@
       try {
         if (event) event.preventDefault();
         filterLectures('all');
-        setActiveLectureIndicator(lectureNumber, true);
+        const key = String(lectureNumber);
+        setActiveNavTarget(key, true);
         manualFocusUntil = Date.now() + 900;
 
-        const target = document.getElementById(`lecture-${lectureNumber}`);
+        const target = document.getElementById(`lecture-${key}`);
         if (!target) return;
 
         target.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -861,7 +911,7 @@
           }
         });
 
-        updateActiveLectureOnScroll();
+        updateActiveNavOnScroll();
       } catch (err) {
         console.error('שגיאה בסינון ההרצאות:', err);
       }
@@ -939,14 +989,14 @@
     window.addEventListener('scroll', () => {
       if (!scrollTicking) {
         window.requestAnimationFrame(() => {
-          updateActiveLectureOnScroll();
+          updateActiveNavOnScroll();
           scrollTicking = false;
         });
         scrollTicking = true;
       }
     }, { passive: true });
 
-    window.addEventListener('resize', updateActiveLectureOnScroll, { passive: true });
+    window.addEventListener('resize', updateActiveNavOnScroll, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
       const pairs = [
@@ -961,8 +1011,8 @@
           handleSpeakerImgError(portraitImg, fbId);
         }
       });
-      setActiveLectureIndicator(1, false);
-      updateActiveLectureOnScroll();
+      setActiveNavTarget('overview', false);
+      updateActiveNavOnScroll();
     });
   </script>
 </body>
