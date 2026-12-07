@@ -406,7 +406,7 @@
       </div>
 
       <!-- הרצאה מס' 1 -->
-      <article id="lecture-1" data-nav-section="1" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-1" data-nav-section="1" data-status="published" class="scroll-mt-28 tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -488,7 +488,7 @@
       </article>
 
       <!-- הרצאה מס' 2 -->
-      <article id="lecture-2" data-nav-section="2" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-2" data-nav-section="2" data-status="published" class="scroll-mt-28 tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -573,7 +573,7 @@
       </article>
 
       <!-- הרצאה מס' 3 -->
-      <article id="lecture-3" data-nav-section="3" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-3" data-nav-section="3" data-status="published" class="scroll-mt-28 tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -655,7 +655,7 @@
       </article>
 
       <!-- הרצאה מס' 4 -->
-      <article id="lecture-4" data-nav-section="4" data-status="published" class="tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
+      <article id="lecture-4" data-nav-section="4" data-status="published" class="scroll-mt-28 tech-card rounded-3xl p-5 sm:p-8 border-cyan-400/45 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-navy-950">
@@ -1077,6 +1077,18 @@
       }
     }
 
+    function scrollElementTopBelowHeader(targetEl) {
+      if (!targetEl) return;
+      const headerEl = document.querySelector('header');
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 96;
+      const extraGap = 12;
+      const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - extraGap;
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: 'smooth'
+      });
+    }
+
     function focusSection(sectionId, event) {
       try {
         if (event) event.preventDefault();
@@ -1092,7 +1104,7 @@
         const target = document.getElementById(key);
         if (!target) return;
 
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollElementTopBelowHeader(target);
         target.classList.remove('highlight-pulse');
         void target.offsetWidth;
         target.classList.add('highlight-pulse');
@@ -1112,7 +1124,7 @@
         const target = document.getElementById(`lecture-${key}`);
         if (!target) return;
 
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollElementTopBelowHeader(target);
         target.classList.remove('highlight-pulse');
         void target.offsetWidth;
         target.classList.add('highlight-pulse');
