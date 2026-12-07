@@ -419,6 +419,19 @@
               שעה: 18:00 • ספריית בית הספר
             </span>
           </div>
+
+          <button
+            type="button"
+            id="register-btn-1"
+            data-lecture-num="1"
+            data-registration-url="https://forms.gle/9EqhcPGvBnagaDe96"
+            data-registration-enabled="true"
+            onclick="handleLectureRegistrationClick(1, event)"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-amber-400 to-yellow-300 text-navy-950 hover:brightness-105 shadow-md shadow-amber-400/15 transition cursor-pointer whitespace-nowrap"
+          >
+            <span>לטופס הרשמה</span>
+            <span aria-hidden="true">←</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -488,6 +501,19 @@
               שעה: 18:00 • ספריית בית הספר
             </span>
           </div>
+
+          <button
+            type="button"
+            id="register-btn-2"
+            data-lecture-num="2"
+            data-registration-url="https://forms.gle/gijittCkef4sLGae8"
+            data-registration-enabled="false"
+            onclick="handleLectureRegistrationClick(2, event)"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition cursor-pointer whitespace-nowrap"
+          >
+            <span>לטופס הרשמה</span>
+            <span aria-hidden="true">←</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -560,6 +586,19 @@
               שעה: 18:00 • ספריית בית הספר
             </span>
           </div>
+
+          <button
+            type="button"
+            id="register-btn-3"
+            data-lecture-num="3"
+            data-registration-url="https://forms.gle/f5xy7zF47FMfdPAD6"
+            data-registration-enabled="false"
+            onclick="handleLectureRegistrationClick(3, event)"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition cursor-pointer whitespace-nowrap"
+          >
+            <span>לטופס הרשמה</span>
+            <span aria-hidden="true">←</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -629,6 +668,19 @@
               שעה: 18:30 • ספריית בית הספר
             </span>
           </div>
+
+          <button
+            type="button"
+            id="register-btn-4"
+            data-lecture-num="4"
+            data-registration-url="https://forms.gle/J3yeXw8PwogDeGjk6"
+            data-registration-enabled="false"
+            onclick="handleLectureRegistrationClick(4, event)"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition cursor-pointer whitespace-nowrap"
+          >
+            <span>לטופס הרשמה</span>
+            <span aria-hidden="true">←</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -732,6 +784,54 @@
 
   </main>
 
+  <!-- חלונית הודעה להרשאות הרשמה שטרם נפתחו -->
+  <div
+    id="registrationNoticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="registrationNoticeTitle"
+    aria-describedby="registrationNoticeMessage"
+    onclick="handleModalBackdropClick(event)"
+    class="hidden fixed inset-0 z-50 no-print bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-navy-900 border border-cyan-400/40 shadow-2xl shadow-black/70 p-6 space-y-5 text-right">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="registrationNoticeBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35 mb-2">
+            הרשמה להרצאות עמ"ט
+          </span>
+          <h3 id="registrationNoticeTitle" class="text-xl font-black text-white">
+            הרשמה להרצאה
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeRegistrationNoticeModal()"
+          aria-label="סגירת חלונית ההודעה"
+          class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 hover:text-white flex items-center justify-center text-base font-bold shrink-0 transition cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-navy-950/85 border border-white/10 p-4">
+        <p id="registrationNoticeMessage" class="text-base font-bold text-amber-200 leading-relaxed">
+          בשלב זה טרם ניתן להירשם להרצאה זו.
+        </p>
+      </div>
+
+      <div class="flex justify-end">
+        <button
+          type="button"
+          onclick="closeRegistrationNoticeModal()"
+          class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-l from-amber-400 to-yellow-300 text-navy-950 hover:brightness-105 transition cursor-pointer"
+        >
+          הבנתי
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- פוטר -->
   <footer class="border-t border-white/10 bg-navy-950/90 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
@@ -748,6 +848,98 @@
   </footer>
 
   <script>
+    const LECTURE_REGISTRATION_CONFIG = {
+      1: {
+        label: 'הרצאה מס\' 1 • 23.12.26',
+        url: 'https://forms.gle/9EqhcPGvBnagaDe96',
+        enabled: true
+      },
+      2: {
+        label: 'הרצאה מס\' 2 • 13.1.27',
+        url: 'https://forms.gle/gijittCkef4sLGae8',
+        enabled: false
+      },
+      3: {
+        label: 'הרצאה מס\' 3 • 3.2.27',
+        url: 'https://forms.gle/f5xy7zF47FMfdPAD6',
+        enabled: false
+      },
+      4: {
+        label: 'הרצאה מס\' 4 • 31.3.27',
+        url: 'https://forms.gle/J3yeXw8PwogDeGjk6',
+        enabled: false
+      }
+    };
+
+    function handleLectureRegistrationClick(lectureNumber, event) {
+      try {
+        if (event) event.preventDefault();
+        const key = Number(lectureNumber);
+        const btn = document.getElementById(`register-btn-${key}`);
+        const fallbackConfig = LECTURE_REGISTRATION_CONFIG[key] || {};
+
+        const url = (btn && btn.getAttribute('data-registration-url')) || fallbackConfig.url || '';
+        const attrEnabled = btn ? btn.getAttribute('data-registration-enabled') : null;
+        const isEnabled =
+          attrEnabled !== null ? attrEnabled === 'true' : Boolean(fallbackConfig.enabled);
+
+        if (isEnabled && url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        openRegistrationNoticeModal(
+          fallbackConfig.label || `הרצאה מס' ${key}`,
+          'בשלב זה טרם ניתן להירשם להרצאה זו.'
+        );
+      } catch (err) {
+        console.error('שגיאה בטיפול בכפתור ההרשמה:', err);
+      }
+    }
+
+    function openRegistrationNoticeModal(lectureLabel, messageText) {
+      try {
+        const modal = document.getElementById('registrationNoticeModal');
+        const badge = document.getElementById('registrationNoticeBadge');
+        const title = document.getElementById('registrationNoticeTitle');
+        const msg = document.getElementById('registrationNoticeMessage');
+
+        if (badge) badge.textContent = lectureLabel || 'הרשמה להרצאות עמ"ט';
+        if (title) title.textContent = lectureLabel || 'הרשמה להרצאה';
+        if (msg) msg.textContent = messageText || 'בשלב זה טרם ניתן להירשם להרצאה זו.';
+
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      } catch (err) {
+        console.error('שגיאה בפתיחת חלונית ההודעה:', err);
+      }
+    }
+
+    function closeRegistrationNoticeModal() {
+      try {
+        const modal = document.getElementById('registrationNoticeModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      } catch (err) {
+        console.error('שגיאה בסגירת חלונית ההודעה:', err);
+      }
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event && event.target && event.target.id === 'registrationNoticeModal') {
+        closeRegistrationNoticeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeRegistrationNoticeModal();
+      }
+    });
+
     const VALID_TARGETS = ['overview', '1', '2', '3', '4', 'credits'];
     let activeNavTarget = 'overview';
     let manualFocusUntil = 0;
